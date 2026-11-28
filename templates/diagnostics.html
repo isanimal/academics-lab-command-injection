@@ -1,20 +1,30 @@
-{% extends "base.html" %}
-{% block title %}Diagnostik Jaringan{% endblock %}
-{% block hero_title %}Diagnostik Jaringan{% endblock %}
-{% block hero_sub %}Periksa konektivitas perangkat di jaringan kampus{% endblock %}
-{% block breadcrumb %}Diagnostik Jaringan{% endblock %}
-{% block content %}
+{% extends "base.html" %} {% block title %}Diagnostik Jaringan{% endblock %} {%
+block hero_title %}Diagnostik Jaringan{% endblock %} {% block hero_sub %}Periksa
+konektivitas perangkat di jaringan kampus{% endblock %} {% block breadcrumb
+%}Diagnostik Jaringan{% endblock %} {% block content %}
 <div class="row">
   <div class="col-lg-7">
     <div class="lab-card">
       <h3>Ping Host</h3>
-      <p class="text-muted">Menjalankan <code>ping -c 3 -W 2 &lt;host&gt;</code> di server.</p>
+      <p class="text-muted">
+        Menjalankan <code>ping -c 3 -W 2 &lt;host&gt;</code> di server.
+      </p>
       <form method="post">
         <div class="form-group">
           <label for="host">IP / Hostname</label>
-          <input type="text" id="host" name="host" class="form-control" value="{{ host }}" placeholder="contoh: 127.0.0.1 atau opac.perpus.akademi.local" required>
+          <input
+            type="text"
+            id="host"
+            name="host"
+            class="form-control"
+            value="{{ host }}"
+            placeholder="contoh: 127.0.0.1 atau opac.perpus.akademi.local"
+            required
+          />
         </div>
-        <button type="submit" class="btn btn-primary rounded-0 px-4">Jalankan Ping</button>
+        <button type="submit" class="btn btn-primary rounded-0 px-4">
+          Jalankan Ping
+        </button>
       </form>
     </div>
 
@@ -27,24 +37,17 @@
   </div>
 
   <div class="col-lg-5">
-    <div class="lab-hint">
-      <strong>Target latihan &mdash; Command Injection (reflected):</strong><br>
-      Input di atas digabung langsung ke perintah shell tanpa sanitasi.
-      <ul class="mb-0">
-        <li><code>127.0.0.1; id</code></li>
-        <li><code>127.0.0.1 &amp;&amp; cat /etc/passwd</code></li>
-        <li><code>127.0.0.1 | ls -la /</code></li>
-      </ul>
-      Output perintah terlihat langsung di halaman (reflected).
-    </div>
     <div class="lab-card">
-      <h4>Host yang sering dicek</h4>
-      <ul>
-        <li><code>127.0.0.1</code> &mdash; server aplikasi</li>
-        <li><code>opac.perpus.akademi.local</code> &mdash; OPAC perpustakaan</li>
-        <li><code>dlib.akademi.local</code> &mdash; digital library</li>
-      </ul>
+      <h3>Informasi Tambahan</h3>
+      <p class="text-muted">
+        Gunakan fitur ini untuk memeriksa konektivitas perangkat di jaringan
+        kampus. Masukkan alamat IP atau hostname dari perangkat yang ingin
+        diperiksa, lalu klik tombol "Jalankan Ping".
+      </p>
+      <p class="text-muted">
+        Pastikan Anda memiliki izin untuk melakukan ping ke perangkat tersebut.
+      </p>
     </div>
   </div>
+  {% endblock %}
 </div>
-{% endblock %}

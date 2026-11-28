@@ -1,20 +1,31 @@
-{% extends "base.html" %}
-{% block title %}Ekspor Laporan{% endblock %}
-{% block hero_title %}Ekspor Laporan Nilai{% endblock %}
-{% block hero_sub %}Buat arsip ZIP laporan nilai untuk keperluan administrasi{% endblock %}
-{% block breadcrumb %}Ekspor Laporan{% endblock %}
-{% block content %}
+{% extends "base.html" %} {% block title %}Ekspor Laporan{% endblock %} {% block
+hero_title %}Ekspor Laporan Nilai{% endblock %} {% block hero_sub %}Buat arsip
+ZIP laporan nilai untuk keperluan administrasi{% endblock %} {% block breadcrumb
+%}Ekspor Laporan{% endblock %} {% block content %}
 <div class="row">
   <div class="col-lg-7">
     <div class="lab-card">
       <h3>Buat Arsip ZIP</h3>
-      <p class="text-muted">Menjalankan <code>zip -r &lt;nama&gt;.zip laporan_nilai.csv</code> di server.</p>
+      <p class="text-muted">
+        Menjalankan <code>zip -r &lt;nama&gt;.zip laporan_nilai.csv</code> di
+        server.
+      </p>
       <form method="post">
         <div class="form-group">
           <label for="archive">Nama Arsip</label>
-          <input type="text" id="archive" name="archive" class="form-control" value="{{ archive }}" placeholder="contoh: laporan_nilai_2026" required>
+          <input
+            type="text"
+            id="archive"
+            name="archive"
+            class="form-control"
+            value="{{ archive }}"
+            placeholder="contoh: laporan_nilai_2026"
+            required
+          />
         </div>
-        <button type="submit" class="btn btn-primary rounded-0 px-4">Ekspor Sekarang</button>
+        <button type="submit" class="btn btn-primary rounded-0 px-4">
+          Ekspor Sekarang
+        </button>
       </form>
     </div>
 
@@ -27,17 +38,16 @@
   </div>
 
   <div class="col-lg-5">
-    <div class="lab-hint">
-      <strong>Target latihan &mdash; Command Injection via nama file:</strong><br>
-      Nama arsip dipakai langsung sebagai argumen shell <code>zip</code>.
-      <ul class="mb-0">
-        <li><code>laporan; id</code></li>
-        <li><code>laporan$(id)</code></li>
-        <li><code>laporan; ls -la data/exports</code></li>
-      </ul>
-      Perintah <code>zip</code> akan gagal untuk nama aneh, tapi perintah setelah
-      <code>;</code> tetap dieksekusi &mdash; perhatikan outputnya.
+    <div class="lab-card">
+      <h3>Informasi Tambahan</h3>
+      <p class="text-muted">
+        Gunakan fitur ini untuk membuat arsip ZIP dari laporan nilai mahasiswa.
+        Masukkan nama arsip yang diinginkan, lalu klik tombol "Ekspor Sekarang".
+      </p>
+      <p class="text-muted">
+        Pastikan Anda memiliki izin untuk membuat arsip di server.
+      </p>
     </div>
   </div>
+  {% endblock %}
 </div>
-{% endblock %}
