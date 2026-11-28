@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Nilai{% endblock %}
+{% block hero_title %}Daftar Nilai{% endblock %}
+{% block hero_sub %}Rekap nilai mahasiswa per mata kuliah{% endblock %}
+{% block breadcrumb %}Nilai{% endblock %}
+{% block content %}
+<table class="table lab-table">
+  <thead><tr><th>NIM</th><th>Nama</th><th>Kode MK</th><th>Mata Kuliah</th><th>Nilai</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.nim }}</td><td>{{ r.full_name }}</td><td>{{ r.code }}</td>
+      <td>{{ r.name }}</td><td>{{ r.score }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

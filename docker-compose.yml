@@ -1,0 +1,14 @@
+services:
+  academics-lab:
+    build: .
+    container_name: academics-lab
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    # Lab ini SENGAJA RENTAN command injection.
+    # isolation penuh + limit resource supaya latihan tetap aman.
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128

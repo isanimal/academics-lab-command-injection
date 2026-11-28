@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block hero_title %}Selamat Datang, {{ session.user.full_name }}{% endblock %}
+{% block hero_sub %}Sistem Informasi Akademik Akademi Nusantara{% endblock %}
+{% block breadcrumb %}Beranda{% endblock %}
+{% block content %}
+<div class="row mb-5">
+  <div class="col-lg-3 col-md-6 mb-3"><div class="lab-card text-center"><h3>{{ stats.students }}</h3><p class="mb-0">Mahasiswa</p></div></div>
+  <div class="col-lg-3 col-md-6 mb-3"><div class="lab-card text-center"><h3>{{ stats.courses }}</h3><p class="mb-0">Mata Kuliah</p></div></div>
+  <div class="col-lg-3 col-md-6 mb-3"><div class="lab-card text-center"><h3>{{ stats.grades }}</h3><p class="mb-0">Entri Nilai</p></div></div>
+  <div class="col-lg-3 col-md-6 mb-3"><div class="lab-card text-center"><h3>{{ stats.users }}</h3><p class="mb-0">Pengguna Sistem</p></div></div>
+</div>
+
+<div class="row">
+  <div class="col-12 mb-4">
+    <h3>Layanan Sistem</h3>
+    <p class="mb-3">Menu layanan operasional yang dijalankan langsung di server akademik.</p>
+  </div>
+  <div class="col-lg-4 mb-4">
+    <div class="lab-card h-100">
+      <span class="lab-badge">Diagnostik</span>
+      <h4 class="mt-3">Diagnostik Jaringan</h4>
+      <p>Ping ke host jaringan kampus untuk memeriksa konektivitas perangkat.</p>
+      <a href="{{ url_for('diagnostics') }}" class="btn btn-primary rounded-0">Buka</a>
+    </div>
+  </div>
+  <div class="col-lg-4 mb-4">
+    <div class="lab-card h-100">
+      <span class="lab-badge">Laporan</span>
+      <h4 class="mt-3">Ekspor Laporan Nilai</h4>
+      <p>Buat arsip ZIP laporan nilai semester untuk keperluan administrasi.</p>
+      <a href="{{ url_for('export_laporan') }}" class="btn btn-primary rounded-0">Buka</a>
+    </div>
+  </div>
+  <div class="col-lg-4 mb-4">
+    <div class="lab-card h-100">
+      <span class="lab-badge">Monitoring</span>
+      <h4 class="mt-3">Status Server Perpustakaan</h4>
+      <p>Cek status layanan server perpustakaan (OPAC, digital library, sirkulasi).</p>
+      <a href="{{ url_for('monitor') }}" class="btn btn-primary rounded-0">Buka</a>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-12">
+    <h3>Mahasiswa Terbaru</h3>
+    <table class="table lab-table">
+      <thead><tr><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Semester</th></tr></thead>
+      <tbody>
+        {% for s in students %}
+        <tr><td>{{ s.nim }}</td><td>{{ s.full_name }}</td><td>{{ s.major }}</td><td>{{ s.semester }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block hero_title %}Login Sistem{% endblock %}
+{% block hero_sub %}Sistem Informasi Akademik Akademi Nusantara{% endblock %}
+{% block breadcrumb %}Login{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="lab-card">
+      <h3>Log In</h3>
+      <form method="post">
+        <div class="row">
+          <div class="col-md-12 form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" class="form-control form-control-lg" required>
+          </div>
+          <div class="col-md-12 form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control form-control-lg" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <input type="submit" value="Log In" class="btn btn-primary btn-lg px-5">
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="lab-hint">
+      <strong>Akun lab (untuk latihan):</strong><br>
+      admin / admin123 &middot; budi / dosen456 &middot; riko / mhs123
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Data Mahasiswa{% endblock %}
+{% block hero_title %}Data Mahasiswa{% endblock %}
+{% block hero_sub %}Daftar mahasiswa aktif Akademi Nusantara{% endblock %}
+{% block breadcrumb %}Data Mahasiswa{% endblock %}
+{% block content %}
+<table class="table lab-table">
+  <thead><tr><th>NIM</th><th>Nama Lengkap</th><th>Program Studi</th><th>Semester</th><th>Email</th></tr></thead>
+  <tbody>
+    {% for s in students %}
+    <tr>
+      <td>{{ s.nim }}</td><td>{{ s.full_name }}</td><td>{{ s.major }}</td>
+      <td>{{ s.semester }}</td><td>{{ s.email }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
